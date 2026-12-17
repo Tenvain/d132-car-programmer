@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D132 Car Programmer – web flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+    h1 { margin-bottom: 0.2rem; }
+    .sub { color: #666; margin-top: 0; }
+    ol li { margin-bottom: 0.5rem; }
+    kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 0.3rem; font-size: 0.9em; }
+    .note { font-size: 0.85rem; color: #666; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>D132 Car Programmer</h1>
+  <p class="sub">Firmware __VERSION__ for the Wemos S2 Mini – for Carrera® Digital 132 and 124 cars</p>
+
+  <p>Flash the firmware straight from the browser. This works in <b>Chrome</b> or <b>Edge</b> on a computer
+    (not on phones, not in Firefox or Safari).</p>
+
+  <ol>
+    <li>Unplug the 9 V battery or switch the device off.</li>
+    <li>Connect the S2 Mini with a USB cable.</li>
+    <li>Put it into download mode: hold <kbd>0</kbd>, press <kbd>RST</kbd> briefly, release <kbd>0</kbd>.</li>
+    <li>Click the button and choose the serial port of the S2 Mini.</li>
+    <li>When it is done, press <kbd>RST</kbd> once.</li>
+  </ol>
+
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Connect &amp; flash</button>
+    <span slot="unsupported">Your browser can't flash over USB. Please use Chrome or Edge on a computer.</span>
+    <span slot="not-allowed">Flashing needs a secure (https) page.</span>
+  </esp-web-install-button>
+
+  <p class="note">An independent hobby project, not affiliated with or endorsed by Carrera or its owner.
+    Carrera and Carrera Digital are trademarks of their respective owner.
+    © 2026 Tenvain, licensed under CC BY-NC-SA 4.0, no commercial use.</p>
+</body>
+</html>

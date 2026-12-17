@@ -1,0 +1,200 @@
+{
+  "version": 8,
+  "board": {"type": "perfboard", "cols": 18, "rows": 25},
+  "pads": [],
+  "wires": [
+    {"from": [1, 23], "to": [1, 22], "kind": "solder"},
+    {"from": [1, 22], "to": [1, 21], "kind": "solder"},
+    {"from": [3, 17], "to": [3, 11], "kind": "solder"},
+    {"from": [3, 17], "to": [6, 21], "via": [[6, 17]], "kind": "solder"},
+    {"from": [16, 22], "to": [11, 22], "kind": "solder"},
+    {"from": [6, 23], "to": [7, 12], "via": [[7, 23]], "kind": "solder"},
+    {"from": [11, 23], "to": [9, 12], "via": [[9, 23]], "kind": "solder"},
+    {"from": [11, 21], "to": [8, 4], "via": [[11, 9], [8, 9]], "kind": "solder"},
+    {"from": [8, 3], "to": [10, 1], "via": [[10, 3]], "kind": "solder"},
+    {"from": [7, 3], "to": [9, 1], "via": [[7, 2], [9, 2]], "kind": "solder"},
+    {"from": [3, 11], "to": [7, 1], "via": [[3, 1]], "kind": "solder"},
+    {"from": [2, 3], "to": [8, 1], "via": [[2, 0], [8, 0]], "kind": "solder"},
+    {"from": [15, 4], "to": [15, 1], "kind": "solder"},
+    {"from": [16, 4], "to": [16, 1], "kind": "solder"},
+    {"from": [14, 8], "to": [14, 21], "kind": "solder"},
+    {"from": [14, 8], "to": [9, 4], "via": [[9, 8]], "kind": "solder"},
+    {"from": [15, 10], "to": [15, 9], "kind": "solder"},
+    {"from": [15, 5], "to": [15, 4], "kind": "solder"},
+    {"from": [16, 4], "to": [15, 21], "via": [[16, 19], [15, 19]], "kind": "solder"},
+    {"from": [5, 14], "to": [5, 13], "kind": "solder"},
+    {"from": [2, 13], "to": [2, 12], "kind": "solder"},
+    {"from": [6, 2], "to": [6, 1], "kind": "solder"},
+    {"from": [9, 4], "to": [11, 2], "via": [[11, 4]], "kind": "solder"},
+    {"from": [5, 23], "to": [6, 21], "via": [[5, 21]], "kind": "solder"},
+    {"from": [5, 23], "to": [16, 21], "via": [[5, 24], [16, 24]], "kind": "solder"},
+    {"from": [4, 23], "to": [2, 23], "kind": "solder"},
+    {"from": [4, 22], "to": [4, 21], "kind": "solder"},
+    {"from": [4, 21], "to": [3, 18], "via": [[4, 18]], "kind": "solder"}
+  ],
+  "placedIcs": [],
+  "placedStandardComponents": [
+    {"instanceId": "cdcd7ab0-e9f8-426f-bd3a-1402b23e5354", "ref": "RS", "definitionId": "resistor", "from": [15, 9], "to": [15, 5], "value": "47 1W"},
+    {"instanceId": "b7bd1989-288d-4325-82e9-4e24bbd9550b", "ref": "R1", "definitionId": "resistor", "from": [11, 2], "to": [6, 2], "value": "100k"},
+    {"instanceId": "d8369300-d347-4f99-9f88-1501e2fe7967", "ref": "R2", "definitionId": "resistor", "from": [15, 4], "to": [16, 4], "value": "2.2k"},
+    {"instanceId": "f3ea81ac-8a09-428b-9686-691e1fb7d9ca", "ref": "D1", "definitionId": "diode", "from": [5, 13], "to": [2, 13], "value": "1N5819"},
+    {"instanceId": "240e5ae3-c4fc-43ff-a83f-b371c9632ae1", "ref": "C3", "definitionId": "electrolytic-capacitor-6.3mm", "from": [3, 17], "to": [3, 18], "value": "220u"},
+    {"instanceId": "531c9d6b-df4f-4751-8fa9-ef836c4c0f68", "ref": "D2", "definitionId": "diode", "from": [1, 22], "to": [4, 22], "value": "1N5819"}
+  ],
+  "placedAdvancedComponents": [
+    {"instanceId": "3f2e459a-8fd3-4cca-aa87-9c48aeb99200", "ref": "BT1", "definitionId": "header-pins", "at": [4, 23], "rotation": 0, "rows": 1, "cols": 2, "value": "Kabel 9-V-Block", "pinDescription": {"1": "+9V", "2": "GND"}},
+    {"instanceId": "7387b77f-9ae5-4f43-af83-809ea2cfbfbd", "ref": "J1", "definitionId": "header-pins", "at": [15, 1], "rotation": 0, "rows": 1, "cols": 2, "value": "Kabel Kontakte Auto", "pinDescription": {"1": "K+", "2": "K-"}},
+    {"instanceId": "e6f81a10-33e1-4d21-b786-595f6dd694d2", "ref": "J3", "definitionId": "header-pins", "at": [7, 1], "rotation": 0, "rows": 1, "cols": 4, "value": "Kabel OLED", "pinDescription": {"1": "GND", "2": "3V3", "3": "SCL", "4": "SDA"}},
+    {
+      "instanceId": "9e38222c-23a1-4238-995d-4ed92c4ba115", "ref": "Q1", "definitionId": "custom", "at": [14, 21], "rotation": 0, "rows": 1, "cols": 1,
+      "custom": {"name": "IRLZ44N", "cols": 3, "rows": 1, "pins": [{"at": [0, 0], "label": "G"}, {"at": [1, 0], "label": "D"}, {"at": [2, 0], "label": "S"}], "shape": "mosfet"}
+    },
+    {
+      "instanceId": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "ref": "U3", "definitionId": "custom", "at": [6, 21], "rotation": 90, "rows": 1, "cols": 1, "value": "KY-040 Drehgeber",
+      "custom": {
+        "id": "mx6h1agnp7ytbf", "name": "Ky-040", "refPrefix": "K", "cols": 3, "rows": 6,
+        "pins": [
+          {"at": [0, 5], "label": "GND"},
+          {"at": [2, 5], "label": "SW"},
+          {"at": [0, 0], "label": "A"},
+          {"at": [2, 0], "label": "B"},
+          {"at": [1, 0], "label": "C"}
+        ],
+        "color": "#1d4ed8"
+      }
+    },
+    {
+      "instanceId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "ref": "U2", "definitionId": "custom", "at": [9, 3], "rotation": 90, "rows": 1, "cols": 1,
+      "custom": {
+        "name": "Wemos S2 Mini", "refPrefix": "U", "cols": 10, "rows": 13,
+        "pins": [
+          {"at": [0, 4], "label": "EN"},
+          {"at": [0, 5], "label": "3"},
+          {"at": [0, 6], "label": "5"},
+          {"at": [0, 7], "label": "7"},
+          {"at": [0, 8], "label": "9"},
+          {"at": [0, 9], "label": "11"},
+          {"at": [0, 10], "label": "12"},
+          {"at": [0, 11], "label": "3V3"},
+          {"at": [1, 4], "label": "1"},
+          {"at": [1, 5], "label": "2"},
+          {"at": [1, 6], "label": "4"},
+          {"at": [1, 7], "label": "6"},
+          {"at": [1, 8], "label": "8"},
+          {"at": [1, 9], "label": "10"},
+          {"at": [1, 10], "label": "13"},
+          {"at": [1, 11], "label": "14"},
+          {"at": [8, 4], "label": "40"},
+          {"at": [8, 5], "label": "38"},
+          {"at": [8, 6], "label": "36"},
+          {"at": [8, 7], "label": "34"},
+          {"at": [8, 8], "label": "21"},
+          {"at": [8, 9], "label": "17"},
+          {"at": [8, 10], "label": "GND"},
+          {"at": [8, 11], "label": "15"},
+          {"at": [9, 4], "label": "39"},
+          {"at": [9, 5], "label": "37"},
+          {"at": [9, 6], "label": "35"},
+          {"at": [9, 7], "label": "33"},
+          {"at": [9, 8], "label": "18"},
+          {"at": [9, 9], "label": "16"},
+          {"at": [9, 10], "label": "GND"},
+          {"at": [9, 11], "label": "VBUS"}
+        ],
+        "color": "#15803d"
+      }
+    },
+    {"instanceId": "3e7821d0-8135-40bb-94a0-065207482f4e", "ref": "J2", "definitionId": "header-pins", "at": [5, 14], "rotation": 0, "rows": 1, "cols": 1, "value": "in", "pinDescription": {"1": "5V"}},
+    {"instanceId": "03a8b98d-beeb-4d2e-85e3-472265e8f31e", "ref": "J4", "definitionId": "header-pins", "at": [15, 10], "rotation": 0, "rows": 1, "cols": 1, "value": "in", "pinDescription": {"1": "16V"}},
+    {"instanceId": "02a0afb7-9b0e-4370-bb5c-786da7bcc644", "ref": "J5", "definitionId": "header-pins", "at": [1, 23], "rotation": 0, "rows": 1, "cols": 2, "value": "Switch"},
+    {"instanceId": "3b4b0751-c4b2-4b99-8771-3b9b4e335643", "ref": "J6", "definitionId": "header-pins", "at": [4, 21], "rotation": 0, "rows": 1, "cols": 1, "value": "out", "pinDescription": {"1": "9V to 5V"}},
+    {"instanceId": "790166df-019f-4a47-b5bd-45fba6b92d4e", "ref": "J7", "definitionId": "header-pins", "at": [1, 21], "rotation": 0, "rows": 1, "cols": 1, "value": "out", "pinDescription": {"1": "9V to 16V"}}
+  ],
+  "customIcs": [],
+  "requirements": {
+    "validate": true,
+    "components": [
+      {"id": "531c9d6b-df4f-4751-8fa9-ef836c4c0f68", "ref": "D2", "name": "1N5819", "pins": [{"pin": 1, "label": "A"}, {"pin": 2, "label": "K"}]},
+      {"id": "240e5ae3-c4fc-43ff-a83f-b371c9632ae1", "ref": "C3", "name": "220u", "pins": [{"pin": 1, "label": "-"}, {"pin": 2, "label": "+"}]},
+      {"id": "f3ea81ac-8a09-428b-9686-691e1fb7d9ca", "ref": "D1", "name": "1N5819", "pins": [{"pin": 1, "label": "A"}, {"pin": 2, "label": "K"}]},
+      {"id": "cdcd7ab0-e9f8-426f-bd3a-1402b23e5354", "ref": "RS", "name": "47 1W", "pins": [{"pin": 1, "label": "1"}, {"pin": 2, "label": "2"}]},
+      {"id": "d8369300-d347-4f99-9f88-1501e2fe7967", "ref": "R2", "name": "2.2k", "pins": [{"pin": 1, "label": "1"}, {"pin": 2, "label": "2"}]},
+      {"id": "b7bd1989-288d-4325-82e9-4e24bbd9550b", "ref": "R1", "name": "100k", "pins": [{"pin": 1, "label": "1"}, {"pin": 2, "label": "2"}]},
+      {"id": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "ref": "U3", "name": "Ky-040", "pins": [{"pin": 1, "label": "GND"}, {"pin": 2, "label": "SW"}, {"pin": 3, "label": "A"}, {"pin": 4, "label": "B"}, {"pin": 5, "label": "C"}]},
+      {"id": "3f2e459a-8fd3-4cca-aa87-9c48aeb99200", "ref": "BT1", "name": "9-V-Block", "pins": [{"pin": 1, "label": "+"}, {"pin": 2, "label": "-"}]},
+      {"id": "7387b77f-9ae5-4f43-af83-809ea2cfbfbd", "ref": "J1", "name": "Kontakte Auto", "pins": [{"pin": 1, "label": "K+"}, {"pin": 2, "label": "K-"}]},
+      {"id": "e6f81a10-33e1-4d21-b786-595f6dd694d2", "ref": "J3", "name": "OLED", "pins": [{"pin": 1, "label": "GND"}, {"pin": 2, "label": "VCC"}, {"pin": 3, "label": "SCL"}, {"pin": 4, "label": "SDA"}]},
+      {"id": "9e38222c-23a1-4238-995d-4ed92c4ba115", "ref": "Q1", "name": "IRLZ44N", "pins": [{"pin": 1, "label": "G"}, {"pin": 2, "label": "D"}, {"pin": 3, "label": "S"}]},
+      {
+        "id": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "ref": "U2", "name": "Wemos S2 Mini",
+        "pins": [
+          {"pin": 1, "label": "EN"}, {"pin": 2, "label": "3"}, {"pin": 3, "label": "5"}, {"pin": 4, "label": "7"},
+          {"pin": 5, "label": "9"}, {"pin": 6, "label": "11"}, {"pin": 7, "label": "12"}, {"pin": 8, "label": "3V3"},
+          {"pin": 9, "label": "1"}, {"pin": 10, "label": "2"}, {"pin": 11, "label": "4"}, {"pin": 12, "label": "6"},
+          {"pin": 13, "label": "8"}, {"pin": 14, "label": "10"}, {"pin": 15, "label": "13"}, {"pin": 16, "label": "14"},
+          {"pin": 17, "label": "40"}, {"pin": 18, "label": "38"}, {"pin": 19, "label": "36"}, {"pin": 20, "label": "34"},
+          {"pin": 21, "label": "21"}, {"pin": 22, "label": "17"}, {"pin": 23, "label": "GND"}, {"pin": 24, "label": "15"},
+          {"pin": 25, "label": "39"}, {"pin": 26, "label": "37"}, {"pin": 27, "label": "35"}, {"pin": 28, "label": "33"},
+          {"pin": 29, "label": "18"}, {"pin": 30, "label": "16"}, {"pin": 31, "label": "GND"}, {"pin": 32, "label": "VBUS"}
+        ]
+      },
+      {"id": "3e7821d0-8135-40bb-94a0-065207482f4e", "ref": "J2", "name": "header-pins", "pins": [{"pin": 1}]},
+      {"id": "03a8b98d-beeb-4d2e-85e3-472265e8f31e", "ref": "J4", "name": "header-pins", "pins": [{"pin": 1}]},
+      {"id": "02a0afb7-9b0e-4370-bb5c-786da7bcc644", "ref": "J5", "name": "header-pins", "pins": [{"pin": 1}, {"pin": 2}]},
+      {"id": "3b4b0751-c4b2-4b99-8771-3b9b4e335643", "ref": "J6", "name": "header-pins", "pins": [{"pin": 1}]},
+      {"id": "790166df-019f-4a47-b5bd-45fba6b92d4e", "ref": "J7", "name": "header-pins", "pins": [{"pin": 1}]}
+    ],
+    "nets": [
+      {"id": "net-bat-plus", "pins": [{"componentId": "3f2e459a-8fd3-4cca-aa87-9c48aeb99200", "pin": 1}, {"componentId": "02a0afb7-9b0e-4370-bb5c-786da7bcc644", "pin": 2}]},
+      {"id": "net-9v-geschaltet", "pins": [{"componentId": "531c9d6b-df4f-4751-8fa9-ef836c4c0f68", "pin": 1}, {"componentId": "02a0afb7-9b0e-4370-bb5c-786da7bcc644", "pin": 1}, {"componentId": "790166df-019f-4a47-b5bd-45fba6b92d4e", "pin": 1}]},
+      {"id": "net-9v-hinter-d2", "pins": [{"componentId": "531c9d6b-df4f-4751-8fa9-ef836c4c0f68", "pin": 2}, {"componentId": "240e5ae3-c4fc-43ff-a83f-b371c9632ae1", "pin": 2}, {"componentId": "3b4b0751-c4b2-4b99-8771-3b9b4e335643", "pin": 1}]},
+      {
+        "id": "net-gnd",
+        "pins": [
+          {"componentId": "3f2e459a-8fd3-4cca-aa87-9c48aeb99200", "pin": 2},
+          {"componentId": "240e5ae3-c4fc-43ff-a83f-b371c9632ae1", "pin": 1},
+          {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 23},
+          {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 31},
+          {"componentId": "9e38222c-23a1-4238-995d-4ed92c4ba115", "pin": 3},
+          {"componentId": "b7bd1989-288d-4325-82e9-4e24bbd9550b", "pin": 2},
+          {"componentId": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "pin": 1},
+          {"componentId": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "pin": 5},
+          {"componentId": "e6f81a10-33e1-4d21-b786-595f6dd694d2", "pin": 1}
+        ]
+      },
+      {"id": "net-5v", "pins": [{"componentId": "f3ea81ac-8a09-428b-9686-691e1fb7d9ca", "pin": 1}, {"componentId": "3e7821d0-8135-40bb-94a0-065207482f4e", "pin": 1}]},
+      {"id": "net-vbus", "pins": [{"componentId": "f3ea81ac-8a09-428b-9686-691e1fb7d9ca", "pin": 2}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 32}]},
+      {"id": "net-16v", "pins": [{"componentId": "cdcd7ab0-e9f8-426f-bd3a-1402b23e5354", "pin": 1}, {"componentId": "03a8b98d-beeb-4d2e-85e3-472265e8f31e", "pin": 1}]},
+      {"id": "net-kontakt-plus", "pins": [{"componentId": "cdcd7ab0-e9f8-426f-bd3a-1402b23e5354", "pin": 2}, {"componentId": "d8369300-d347-4f99-9f88-1501e2fe7967", "pin": 1}, {"componentId": "7387b77f-9ae5-4f43-af83-809ea2cfbfbd", "pin": 1}]},
+      {"id": "net-kontakt-minus", "pins": [{"componentId": "d8369300-d347-4f99-9f88-1501e2fe7967", "pin": 2}, {"componentId": "7387b77f-9ae5-4f43-af83-809ea2cfbfbd", "pin": 2}, {"componentId": "9e38222c-23a1-4238-995d-4ed92c4ba115", "pin": 2}]},
+      {"id": "net-gate", "pins": [{"componentId": "9e38222c-23a1-4238-995d-4ed92c4ba115", "pin": 1}, {"componentId": "b7bd1989-288d-4325-82e9-4e24bbd9550b", "pin": 1}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 9}]},
+      {"id": "net-3v3", "pins": [{"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 8}, {"componentId": "e6f81a10-33e1-4d21-b786-595f6dd694d2", "pin": 2}]},
+      {"id": "net-enc-a", "pins": [{"componentId": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "pin": 3}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 10}]},
+      {"id": "net-enc-b", "pins": [{"componentId": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "pin": 4}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 25}]},
+      {"id": "net-enc-sw", "pins": [{"componentId": "c2a0563d-736b-4bf0-b8b8-c0d661c4b6fe", "pin": 2}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 27}]},
+      {"id": "net-scl", "pins": [{"componentId": "e6f81a10-33e1-4d21-b786-595f6dd694d2", "pin": 3}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 3}]},
+      {"id": "net-sda", "pins": [{"componentId": "e6f81a10-33e1-4d21-b786-595f6dd694d2", "pin": 4}, {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 2}]}
+    ],
+    "unused": [
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 1},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 5},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 6},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 7},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 13},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 15},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 16},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 17},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 18},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 19},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 20},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 21},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 22},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 24},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 26},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 28},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 29},
+      {"componentId": "a0c3f0c9-45a1-4b6d-b68f-ca1df8e069e6", "pin": 30}
+    ]
+  },
+  "description": "# D132 Car Programmer (Wemos S2 Mini)\n\nAll headers are cable connections to parts off the board:\n\n- **BT1** 9 V battery: BT1.1 +9V, BT1.2 GND\n- **J5** slide switch\n- **J7 / J4** MT3608 (set to 16 V): J7 to VIN+, J4 from VOUT+. GND of the module (VOUT−) straight to the battery minus, VIN− stays free.\n- **J6 / J2** Mini-360 (set to 5.0 V): J6 to IN+, J2 from OUT+. GND of the module (OUT−) straight to the battery minus, IN− stays free.\n- **J1** car contacts: J1.1 K+, J1.2 K−\n- **J3** OLED: J3.1 GND, J3.2 3V3 (to VCC), J3.3 SCL, J3.4 SDA. Check the pin order on your OLED module.\n\nSolder the S2 Mini only at the ten pins that are used: 3V3, 2× GND, VBUS and GPIO1, 2, 3, 5, 35, 39."
+}

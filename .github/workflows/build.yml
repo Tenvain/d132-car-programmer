@@ -1,0 +1,139 @@
+# Builds the firmware and runs the tests on every push and pull request.
+# A tag v<version> (e.g. v1.2) also creates a GitHub release with the firmware
+# files and updates the web flasher on GitHub Pages.
+#
+# Making a release:
+#   git tag v1.2
+#   git push origin v1.2
+# The splash screen shows the version from the tag (tools/git_version.py).
+# Once per repository: Settings -> Pages -> Source = "GitHub Actions",
+# otherwise the web flasher cannot be published.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # tags, for the firmware version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO and esptool
+        run: pip install platformio "esptool<5"
+
+      - name: Host tests
+        run: pio test -e native
+
+      - name: Build firmware
+        run: pio run -e s2mini
+
+      - name: Version
+        id: version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; else v="dev-${GITHUB_SHA::7}"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Collect firmware files
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          b=.pio/build/s2mini
+          mkdir -p dist
+          cp "$b/bootloader.bin" "$b/partitions.bin" "$b/firmware.bin" dist/
+          cp ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin dist/
+          # one image for address 0x0: bootloader at 0x1000 (ESP32-S2), partitions, boot_app0, app
+          python -m esptool --chip esp32s2 merge_bin -o "dist/d132-car-programmer-$v.bin" \
+            --flash_mode dio --flash_freq 80m --flash_size 4MB \
+            0x1000 dist/bootloader.bin 0x8000 dist/partitions.bin 0xe000 dist/boot_app0.bin 0x10000 dist/firmware.bin
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ steps.version.outputs.version }}
+          path: dist/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware-${{ needs.build.outputs.version }}
+          path: dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.bin
+          body: |
+            Firmware ${{ needs.build.outputs.version }} for the Wemos S2 Mini.
+
+            **Easiest:** flash it from the browser (Chrome or Edge) with the web flasher:
+            https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+            **Or with esptool:** put the S2 Mini into download mode (hold `0`, press `RST`, release `0`), then
+            ```
+            esptool.py --chip esp32s2 write_flash 0x0 d132-car-programmer-${{ needs.build.outputs.version }}.bin
+            ```
+            and press `RST` afterwards.
+
+            `d132-car-programmer-*.bin` is the complete image for address 0x0. The other files are the parts
+            (bootloader 0x1000, partitions 0x8000, boot_app0 0xe000, firmware 0x10000).
+
+  pages:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware-${{ needs.build.outputs.version }}
+          path: dist
+
+      - name: Assemble web flasher
+        run: |
+          v="${{ needs.build.outputs.version }}"
+          mkdir -p site
+          cp web/index.html site/
+          cp "dist/d132-car-programmer-$v.bin" site/firmware.bin
+          sed "s/__VERSION__/$v/" web/manifest.json > site/manifest.json
+          sed -i "s/__VERSION__/$v/" site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,11 @@
+{
+  "name": "D132 Car Programmer",
+  "version": "__VERSION__",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S2",
+      "parts": [{ "path": "firmware.bin", "offset": 0 }]
+    }
+  ]
+}

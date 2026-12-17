@@ -1,0 +1,70 @@
+name: Decoder test report
+description: Tell us whether the programmer worked with your car and decoder, good or bad.
+title: "Test: <car> / <decoder>"
+labels: ["decoder test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Reports that something did **not** work are just as useful as success stories.
+
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      description: Make and model, scale (1:32 / 1:24).
+      placeholder: "e.g. Carrera Digital 132 Porsche 911 GT3, 1:32"
+    validations:
+      required: true
+
+  - type: input
+    id: decoder
+    attributes:
+      label: Decoder
+      description: Make, model and version, if known. "Original, factory-fitted" is fine too.
+      placeholder: "e.g. Carrera original decoder / MPL QX2021"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: results
+    attributes:
+      label: What arrived in the car?
+      description: Tick everything that worked.
+      options:
+        - label: Controller number
+        - label: Speed
+        - label: Brake
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What did you see (lights blinking, motor jerk, nothing at all)? How did you check the values on the track?
+    validations:
+      required: true
+
+  - type: input
+    id: mt3608
+    attributes:
+      label: MT3608 output voltage
+      placeholder: "e.g. 16 V"
+
+  - type: input
+    id: rs
+    attributes:
+      label: RS value
+      placeholder: "e.g. 47 Ω"
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: Shown on the splash screen after switching on.
+      placeholder: "e.g. 1.0"
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes to the build or timing
+      description: Anything you changed compared to the repo, e.g. carrera::Timing values.
